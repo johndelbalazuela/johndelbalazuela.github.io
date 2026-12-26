@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>John Del Balazuela — Virtual Assistant | Medicare & Health Insurance Support</title>
+<meta name="description" content="Remote administrative virtual assistant specializing in Medicare and health insurance brokerage support. Policy checks, CRM updates, commission tracking, appointment setting.">
+<style>
+  :root {
+    --ink: #1a2332;
+    --ink-soft: #4a5568;
+    --accent: #0e7c66;
+    --accent-dark: #0a5c4c;
+    --accent-light: #e6f4f0;
+    --gold: #c9a227;
+    --bg: #fafbfc;
+    --card: #ffffff;
+    --border: #e4e9ee;
+    --radius: 14px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+  }
+  .nav {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .logo span { color: var(--accent); }
+  nav.links { display: flex; gap: 22px; }
+  nav.links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+  nav.links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent);
+    color: #fff !important;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--accent-dark); }
+
+  /* Hero */
+  .hero {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 80px 24px 60px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.4px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: 2.6rem;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p.lead {
+    font-size: 1.08rem;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+    max-width: 520px;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 13px 26px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(14,124,102,0.3); }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-ghost { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: 0 10px 40px rgba(20,40,60,0.07);
+  }
+  .hero-card h3 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1px; color: var(--ink-soft); margin-bottom: 16px; }
+  .stat { display: flex; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--border); }
+  .stat:last-child { border-bottom: none; }
+  .stat b { font-size: 1.7rem; color: var(--accent); min-width: 90px; }
+  .stat span { color: var(--ink-soft); font-size: 0.92rem; }
+
+  /* Sections */
+  section { max-width: 1080px; margin: 0 auto; padding: 64px 24px; }
+  .section-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  h2 { font-size: 1.9rem; letter-spacing: -0.3px; margin-bottom: 12px; }
+  .section-sub { color: var(--ink-soft); max-width: 620px; margin-bottom: 36px; }
+
+  /* Services */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .service {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    transition: box-shadow .2s ease, transform .2s ease;
+  }
+  .service:hover { box-shadow: 0 8px 30px rgba(20,40,60,0.08); transform: translateY(-3px); }
+  .service .icon {
+    width: 44px; height: 44px;
+    background: var(--accent-light);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 14px;
+  }
+  .service h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .service p { font-size: 0.9rem; color: var(--ink-soft); }
+
+  /* Tools */
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .tool-chip {
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  /* Experience timeline */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px; top: 6px; bottom: 6px;
+    width: 2px;
+    background: var(--border);
+  }
+  .job { position: relative; padding-bottom: 34px; }
+  .job:last-child { padding-bottom: 0; }
+  .job::before {
+    content: '';
+    position: absolute;
+    left: -28px; top: 6px;
+    width: 14px; height: 14px;
+    background: var(--accent);
+    border: 3px solid var(--accent-light);
+    border-radius: 50%;
+  }
+  .job .when {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .job h3 { font-size: 1.12rem; margin: 4px 0 2px; }
+  .job .org { font-size: 0.92rem; color: var(--ink-soft); font-style: italic; margin-bottom: 10px; }
+  .job ul { list-style: none; }
+  .job ul li {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    padding-left: 18px;
+    position: relative;
+    margin-bottom: 5px;
+  }
+  .job ul li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
+
+  /* Contact */
+  .contact-wrap {
+    background: linear-gradient(135deg, #10312b 0%, #0a5c4c 100%);
+    border-radius: 20px;
+    padding: 56px 48px;
+    color: #fff;
+    text-align: center;
+  }
+  .contact-wrap h2 { color: #fff; }
+  .contact-wrap p { color: #cfe8e0; max-width: 520px; margin: 0 auto 28px; }
+  .contact-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .contact-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+  .contact-pill:hover { background: rgba(255,255,255,0.22); }
+
+  footer {
+    text-align: center;
+    padding: 36px 24px;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 48px; }
+    .services-grid { grid-template-columns: 1fr; }
+    nav.links { display: none; }
+    .hero h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top">John Del <span>Balazuela</span></a>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="#tools">Tools</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact" class="nav-cta">Hire Me</a>
+    </nav>
+  </div>
+</header>
+
+<div id="top">
+  <div class="hero">
+    <div>
+      <span class="hero-badge">✦ Available for remote work</span>
+      <h1>Administrative Virtual Assistant for <em>Medicare &amp; Health Insurance</em> teams</h1>
+      <p class="lead">I keep brokerages running smoothly — policy status checks, CRM updates, commission tracking, calendars, and client care — so agents can focus on selling.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Work With Me</a>
+        <a href="#experience" class="btn btn-ghost">See My Experience</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>At a glance</h3>
+      <div class="stat"><b>10+</b><span>years in client-facing roles</span></div>
+      <div class="stat"><b>96%</b><span>customer satisfaction score</span></div>
+      <div class="stat"><b>34%</b><span>accuracy improvement in data entry</span></div>
+      <div class="stat"><b>2+ yrs</b><span>dedicated Medicare brokerage support</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="section-label">What I Do</div>
+  <h2>Services</h2>
+  <p class="section-sub">Everything a busy insurance agency needs from a dependable right hand — delivered accurately and on time, from a fully equipped home office.</p>
+  <div class="services-grid">
+    <div class="service">
+      <div class="icon">📋</div>
+      <h3>Policy &amp; CRM Management</h3>
+      <p>Policy status checks in broker portals, CRM record updates, and keeping every client file accurate and current.</p>
+    </div>
+    <div class="service">
+      <div class="icon">💰</div>
+      <h3>Commission Tracking</h3>
+      <p>Tracking and organizing commission records so agents always know what's been paid and what's pending.</p>
+    </div>
+    <div class="service">
+      <div class="icon">📅</div>
+      <h3>Calendar &amp; Appointments</h3>
+      <p>Calendar management, appointment setting with prospects and clients, and follow-up scheduling that never slips.</p>
+    </div>
+    <div class="service">
+      <div class="icon">📞</div>
+      <h3>Client Customer Service</h3>
+      <p>Phone and email support, call handling, and timely client follow-up with a service-first approach.</p>
+    </div>
+    <div class="service">
+      <div class="icon">🔍</div>
+      <h3>Lead Gen &amp; Research</h3>
+      <p>Lead generation, prospect research, and clean data entry to keep your pipeline fed and your records tidy.</p>
+    </div>
+    <div class="service">
+      <div class="icon">🗂️</div>
+      <h3>Admin &amp; Documents</h3>
+      <p>Transcription, document management, social media upkeep, and basic web design to cover the rest.</p>
+    </div>
+  </div>
+</section>
+
+<section id="tools" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="section-label">Platforms I Use Daily</div>
+  <h2>Tools &amp; Platforms</h2>
+  <div class="tools">
+    <span class="tool-chip">AgencyBloc</span>
+    <span class="tool-chip">Spark</span>
+    <span class="tool-chip">HealthSherpa</span>
+    <span class="tool-chip">Broker Portals</span>
+    <span class="tool-chip">CRM Systems</span>
+    <span class="tool-chip">RingCentral</span>
+    <span class="tool-chip">Google Calendar</span>
+    <span class="tool-chip">Windows 365</span>
+    <span class="tool-chip">Facebook</span>
+    <span class="tool-chip">Instagram</span>
+    <span class="tool-chip">LinkedIn</span>
+    <span class="tool-chip">TikTok</span>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-label">My Background</div>
+  <h2>Experience</h2>
+  <p class="section-sub">A decade of client-facing and back-office work, from contact centers to dedicated Medicare brokerage support.</p>
+  <div class="timeline">
+    <div class="job">
+      <div class="when">July 2024 – December 2026</div>
+      <h3>Virtual Assistant — Medicare &amp; Health Insurance</h3>
+      <div class="org">Affordable Medicare Solutions · Medicare &amp; health insurance brokerage</div>
+      <ul>
+        <li>Checked client policy status in broker portals and updated results in the CRM.</li>
+        <li>Kept client policy records accurate and current.</li>
+        <li>Tracked and organized commissions for agent review.</li>
+        <li>Managed agents' calendars, appointments, and follow-up schedules.</li>
+        <li>Set appointments with prospective and existing clients; provided phone and email customer service.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="when">2020 – 2023</div>
+      <h3>Data Analyst</h3>
+      <div class="org">Office Partners 360</div>
+      <ul>
+        <li>Managed and optimized supplier and manufacturer product pages with high-quality data integration.</li>
+        <li>Collected and structured product, sales, logistics, and consumer behavior data.</li>
+        <li>Produced data-driven reports that improved sales performance; streamlined data entry, improving accuracy by 34%.</li>
+        <li>Promoted to Subject Matter Expert within one year.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="when">2019 – 2020</div>
+      <h3>Sales Representative</h3>
+      <div class="org">eLink Systems and Concepts Corp.</div>
+      <ul>
+        <li>Ran outbound sales on cold and warm leads; contributed to a 17% monthly upsell revenue increase.</li>
+        <li>Built client relationships by phone and email with tailored presentations.</li>
+        <li>Represented the company at seminars, workshops, and book fairs.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="when">2013 – 2017</div>
+      <h3>Customer Service / Virtual Assistant</h3>
+      <div class="org">Supportsave Solutions Inc.</div>
+      <ul>
+        <li>Achieved a 96% Customer Satisfaction Score with prompt, personalized service.</li>
+        <li>Resolved complaints with diligent follow-through until full resolution.</li>
+        <li>Handled scheduling, call handling, travel coordination, and email management as a VA.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-wrap">
+    <h2>Let's work together</h2>
+    <p>Need a reliable VA who understands the insurance back office? Send me a message and let's talk about how I can support your team.</p>
+    <div class="contact-row">
+      <a class="contact-pill" href="mailto:pogiedocusign@gmail.com">✉ pogiedocusign@gmail.com</a>
+      <a class="contact-pill" href="tel:+639515436905">📱 +63 951 543 6905</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 John Del Balazuela · Bohol, Philippines · Administrative Virtual Assistant
+</footer>
+
+</body>
+</html>
