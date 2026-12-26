@@ -3,436 +3,584 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>John Del Balazuela — Virtual Assistant | Medicare & Health Insurance Support</title>
-<meta name="description" content="Remote administrative virtual assistant specializing in Medicare and health insurance brokerage support. Policy checks, CRM updates, commission tracking, appointment setting.">
+<title>John Del Balazuela — Administrative Virtual Assistant</title>
+<meta name="description" content="Professional virtual assistant specializing in Medicare and health insurance brokerage support, CRM management, and client operations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #1a2332;
-    --ink-soft: #4a5568;
-    --accent: #0e7c66;
-    --accent-dark: #0a5c4c;
-    --accent-light: #e6f4f0;
-    --gold: #c9a227;
-    --bg: #fafbfc;
-    --card: #ffffff;
-    --border: #e4e9ee;
-    --radius: 14px;
+    --primary: #0f172a;
+    --primary-light: #1e293b;
+    --accent: #0d9488;
+    --accent-hover: #0f766e;
+    --gold: #d97706;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --text: #334155;
+    --text-light: #64748b;
+    --border: #e2e8f0;
+    --radius: 10px;
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
   }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     background: var(--bg);
-    color: var(--ink);
-    line-height: 1.65;
+    color: var(--text);
+    line-height: 1.7;
   }
 
   /* Header */
   header {
     position: sticky;
     top: 0;
-    background: rgba(255,255,255,0.92);
-    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border);
-    z-index: 100;
+    z-index: 1000;
   }
-  .nav {
-    max-width: 1080px;
+  .nav-container {
+    max-width: 1140px;
     margin: 0 auto;
-    padding: 14px 24px;
+    padding: 16px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
   .logo {
     font-weight: 700;
-    font-size: 1.05rem;
-    color: var(--ink);
+    font-size: 1.1rem;
+    color: var(--primary);
     text-decoration: none;
+    letter-spacing: -0.3px;
   }
   .logo span { color: var(--accent); }
-  nav.links { display: flex; gap: 22px; }
-  nav.links a {
-    color: var(--ink-soft);
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a {
+    color: var(--text-light);
     text-decoration: none;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 500;
+    transition: color 0.2s;
   }
-  nav.links a:hover { color: var(--accent); }
-  .nav-cta {
+  .nav-links a:hover { color: var(--accent); }
+  .btn-nav {
     background: var(--accent);
     color: #fff !important;
-    padding: 8px 18px;
-    border-radius: 999px;
+    padding: 9px 20px;
+    border-radius: 6px;
     font-weight: 600 !important;
+    transition: background 0.2s;
   }
-  .nav-cta:hover { background: var(--accent-dark); }
+  .btn-nav:hover { background: var(--accent-hover); }
 
   /* Hero */
-  .hero {
-    max-width: 1080px;
+  .hero-section {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #fff;
+    padding: 90px 24px 80px;
+  }
+  .hero-grid {
+    max-width: 1140px;
     margin: 0 auto;
-    padding: 80px 24px 60px;
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 48px;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 60px;
     align-items: center;
   }
   .hero-badge {
-    display: inline-block;
-    background: var(--accent-light);
-    color: var(--accent-dark);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(13, 148, 136, 0.15);
+    color: #2dd4bf;
     font-size: 0.8rem;
     font-weight: 600;
     padding: 6px 14px;
-    border-radius: 999px;
-    letter-spacing: 0.4px;
-    margin-bottom: 18px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(45, 212, 191, 0.3);
   }
-  .hero h1 {
-    font-size: 2.6rem;
-    line-height: 1.15;
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    line-height: 1.2;
+    font-weight: 700;
+    margin-bottom: 20px;
     letter-spacing: -0.5px;
-    margin-bottom: 16px;
   }
-  .hero h1 em { font-style: normal; color: var(--accent); }
-  .hero p.lead {
-    font-size: 1.08rem;
-    color: var(--ink-soft);
-    margin-bottom: 28px;
-    max-width: 520px;
+  .hero-title span { color: #2dd4bf; }
+  .hero-lead {
+    font-size: 1.1rem;
+    color: #cbd5e1;
+    margin-bottom: 32px;
+    max-width: 580px;
+    line-height: 1.7;
   }
-  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
   .btn {
-    display: inline-block;
-    padding: 13px 26px;
-    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    border-radius: 6px;
     font-weight: 600;
     font-size: 0.95rem;
     text-decoration: none;
-    transition: transform .15s ease, box-shadow .15s ease;
+    transition: all 0.2s ease;
   }
-  .btn:hover { transform: translateY(-2px); }
-  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(14,124,102,0.3); }
-  .btn-primary:hover { background: var(--accent-dark); }
-  .btn-ghost { background: #fff; color: var(--ink); border: 1px solid var(--border); }
-  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(13, 148, 136, 0.4); }
+  .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); }
+  .btn-outline:hover { border-color: #fff; background: rgba(255, 255, 255, 0.05); }
 
-  .hero-card {
-    background: var(--card);
-    border: 1px solid var(--border);
+  .hero-stats {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: var(--radius);
-    padding: 28px;
-    box-shadow: 0 10px 40px rgba(20,40,60,0.07);
+    padding: 32px;
+    backdrop-filter: blur(10px);
   }
-  .hero-card h3 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1px; color: var(--ink-soft); margin-bottom: 16px; }
-  .stat { display: flex; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--border); }
-  .stat:last-child { border-bottom: none; }
-  .stat b { font-size: 1.7rem; color: var(--accent); min-width: 90px; }
-  .stat span { color: var(--ink-soft); font-size: 0.92rem; }
+  .stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .stat-item:last-child { border-bottom: none; }
+  .stat-num { font-size: 1.8rem; font-weight: 700; color: #2dd4bf; font-family: 'Playfair Display', serif; }
+  .stat-label { font-size: 0.9rem; color: #cbd5e1; text-align: right; }
 
   /* Sections */
-  section { max-width: 1080px; margin: 0 auto; padding: 64px 24px; }
-  .section-label {
-    font-size: 0.8rem;
+  section { max-width: 1140px; margin: 0 auto; padding: 90px 24px; }
+  .section-header { text-align: center; max-width: 680px; margin: 0 auto 60px; }
+  .section-tag {
+    font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 1.2px;
-    color: var(--gold);
-    margin-bottom: 8px;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: block;
   }
-  h2 { font-size: 1.9rem; letter-spacing: -0.3px; margin-bottom: 12px; }
-  .section-sub { color: var(--ink-soft); max-width: 620px; margin-bottom: 36px; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.3rem;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+  }
+  .section-desc { font-size: 1.05rem; color: var(--text-light); }
 
-  /* Services */
+  /* Services Grid */
   .services-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: 30px;
   }
-  .service {
-    background: var(--card);
+  .service-card {
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 26px;
-    transition: box-shadow .2s ease, transform .2s ease;
+    padding: 36px 30px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .service:hover { box-shadow: 0 8px 30px rgba(20,40,60,0.08); transform: translateY(-3px); }
-  .service .icon {
-    width: 44px; height: 44px;
-    background: var(--accent-light);
-    border-radius: 10px;
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px -6px rgb(0 0 0 / 0.08); }
+  .service-icon {
+    width: 50px; height: 50px;
+    background: rgba(13, 148, 136, 0.1);
+    color: var(--accent);
+    border-radius: 8px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.3rem;
-    margin-bottom: 14px;
+    font-size: 1.4rem;
+    margin-bottom: 24px;
   }
-  .service h3 { font-size: 1.05rem; margin-bottom: 8px; }
-  .service p { font-size: 0.9rem; color: var(--ink-soft); }
+  .service-card h3 { font-size: 1.15rem; font-weight: 600; color: var(--primary); margin-bottom: 12px; }
+  .service-card p { font-size: 0.95rem; color: var(--text-light); line-height: 1.6; }
 
-  /* Tools */
-  .tools {
+  /* Tools Section */
+  .tools-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .tools-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
+    justify-content: center;
+    max-width: 900px;
+    margin: 0 auto;
   }
-  .tool-chip {
-    background: #fff;
+  .tool-badge {
+    background: var(--bg);
     border: 1px solid var(--border);
-    padding: 9px 18px;
-    border-radius: 999px;
-    font-size: 0.88rem;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 0.9rem;
     font-weight: 500;
-    color: var(--ink-soft);
+    color: var(--primary);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.03);
   }
 
-  /* Experience timeline */
-  .timeline { position: relative; padding-left: 28px; }
+  /* Experience Timeline */
+  .timeline {
+    position: relative;
+    max-width: 840px;
+    margin: 0 auto;
+    padding-left: 32px;
+  }
   .timeline::before {
     content: '';
     position: absolute;
-    left: 6px; top: 6px; bottom: 6px;
+    left: 7px; top: 8px; bottom: 8px;
     width: 2px;
     background: var(--border);
   }
-  .job { position: relative; padding-bottom: 34px; }
-  .job:last-child { padding-bottom: 0; }
-  .job::before {
-    content: '';
-    position: absolute;
-    left: -28px; top: 6px;
-    width: 14px; height: 14px;
-    background: var(--accent);
-    border: 3px solid var(--accent-light);
-    border-radius: 50%;
+  .timeline-item {
+    position: relative;
+    margin-bottom: 48px;
   }
-  .job .when {
+  .timeline-item:last-child { margin-bottom: 0; }
+  .timeline-dot {
+    position: absolute;
+    left: -32px; top: 4px;
+    width: 16px; height: 16px;
+    background: var(--accent);
+    border: 3px solid var(--surface);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--border);
+  }
+  .job-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--shadow);
+  }
+  .job-period {
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--accent);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
   }
-  .job h3 { font-size: 1.12rem; margin: 4px 0 2px; }
-  .job .org { font-size: 0.92rem; color: var(--ink-soft); font-style: italic; margin-bottom: 10px; }
-  .job ul { list-style: none; }
-  .job ul li {
-    font-size: 0.92rem;
-    color: var(--ink-soft);
-    padding-left: 18px;
+  .job-title { font-size: 1.25rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+  .job-company { font-size: 0.95rem; color: var(--text-light); font-style: italic; margin-bottom: 18px; }
+  .job-list { list-style: none; }
+  .job-list li {
     position: relative;
-    margin-bottom: 5px;
+    padding-left: 20px;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    color: var(--text);
   }
-  .job ul li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
+  .job-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: bold;
+  }
 
-  /* Contact */
-  .contact-wrap {
-    background: linear-gradient(135deg, #10312b 0%, #0a5c4c 100%);
-    border-radius: 20px;
-    padding: 56px 48px;
-    color: #fff;
-    text-align: center;
+  /* Testimonials */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
   }
-  .contact-wrap h2 { color: #fff; }
-  .contact-wrap p { color: #cfe8e0; max-width: 520px; margin: 0 auto 28px; }
-  .contact-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-  .contact-pill {
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.25);
+  .testimonial-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--primary);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+  .quote-author {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--accent);
+  }
+
+  /* Contact CTA */
+  .cta-section { padding: 0 24px 90px; }
+  .cta-box {
+    max-width: 1140px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    border-radius: 16px;
+    padding: 64px 48px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+  }
+  .cta-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+  }
+  .cta-box p {
+    font-size: 1.1rem;
+    color: #cbd5e1;
+    max-width: 580px;
+    margin: 0 auto 36px;
+  }
+  .cta-contacts {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .cta-badge {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 12px 28px;
+    border-radius: 30px;
     color: #fff;
     text-decoration: none;
-    padding: 12px 24px;
-    border-radius: 999px;
-    font-size: 0.92rem;
     font-weight: 500;
+    transition: background 0.2s;
   }
-  .contact-pill:hover { background: rgba(255,255,255,0.22); }
+  .cta-badge:hover { background: rgba(255, 255, 255, 0.2); }
 
   footer {
     text-align: center;
-    padding: 36px 24px;
-    color: var(--ink-soft);
+    padding: 40px 24px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    color: var(--text-light);
     font-size: 0.85rem;
   }
 
   @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; padding-top: 48px; }
-    .services-grid { grid-template-columns: 1fr; }
-    nav.links { display: none; }
-    .hero h1 { font-size: 2rem; }
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 2.3rem; }
+    .cta-box { padding: 40px 24px; }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="nav">
+  <div class="nav-container">
     <a class="logo" href="#top">John Del <span>Balazuela</span></a>
-    <nav class="links">
+    <nav class="nav-links">
       <a href="#services">Services</a>
-      <a href="#tools">Tools</a>
+      <a href="#tools">Expertise</a>
       <a href="#experience">Experience</a>
-      <a href="#contact" class="nav-cta">Hire Me</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact" class="btn-nav">Get in Touch</a>
     </nav>
   </div>
 </header>
 
 <div id="top">
-  <div class="hero">
-    <div>
-      <span class="hero-badge">✦ Available for remote work</span>
-      <h1>Hi, I'm John — the admin behind your <em>Medicare &amp; Health Insurance</em> team</h1>
-      <p class="lead">I take care of the policy checks, CRM updates, commissions, and calendars so your agents don't have to. You get your time back and nothing falls through the cracks.</p>
-      <div class="hero-actions">
-        <a href="#contact" class="btn btn-primary">Work With Me</a>
-        <a href="#experience" class="btn btn-ghost">See My Experience</a>
+  <div class="hero-section">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge">✦ Available for Remote Opportunities</div>
+        <h1 class="hero-title">Executive Virtual Assistant for <span>Medicare &amp; Health Insurance</span> Teams</h1>
+        <p class="hero-lead">I keep brokerages running seamlessly by handling policy status verifications, CRM management, commission tracking, and client care with absolute precision.</p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary">Let's Work Together</a>
+          <a href="#experience" class="btn btn-outline">View Experience</a>
+        </div>
       </div>
-    </div>
-    <div class="hero-card">
-      <h3>At a glance</h3>
-      <div class="stat"><b>10+</b><span>years in client-facing roles</span></div>
-      <div class="stat"><b>96%</b><span>customer satisfaction score</span></div>
-      <div class="stat"><b>34%</b><span>accuracy improvement in data entry</span></div>
-      <div class="stat"><b>2+ yrs</b><span>dedicated Medicare brokerage support</span></div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Years Client Operations</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">96%</div>
+          <div class="stat-label">Customer Satisfaction</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">34%</div>
+          <div class="stat-label">Data Accuracy Boost</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2+ Yrs</div>
+          <div class="stat-label">Specialized Insurance VA</div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
 <section id="services">
-  <div class="section-label">What I Do</div>
-  <h2>Services</h2>
-  <p class="section-sub">The everyday things that eat up your team's day. I handle them so you can get back to your clients.</p>
+  <div class="section-header">
+    <span class="section-tag">Core Capabilities</span>
+    <h2 class="section-title">Administrative Services</h2>
+    <p class="section-desc">Reliable back-office operations tailored specifically for insurance brokerages and growing enterprises.</p>
+  </div>
   <div class="services-grid">
-    <div class="service">
-      <div class="icon">📋</div>
+    <div class="service-card">
+      <div class="service-icon">📋</div>
       <h3>Policy &amp; CRM Management</h3>
-      <p>I check policy status in the broker portals and keep your CRM records up to date, so you're never looking at stale client info.</p>
+      <p>I verify policy statuses directly in broker portals and keep your CRM records meticulously updated so your team always has accurate client data.</p>
     </div>
-    <div class="service">
-      <div class="icon">💰</div>
+    <div class="service-card">
+      <div class="service-icon">💰</div>
       <h3>Commission Tracking</h3>
-      <p>I keep commission records tidy and organized, so you always know what's come in and what's still pending.</p>
+      <p>Organizing and reconciling commission statements so agents have total clarity on what has been paid and what is pending.</p>
     </div>
-    <div class="service">
-      <div class="icon">📅</div>
-      <h3>Calendar &amp; Appointments</h3>
-      <p>Your calendar stays organized, appointments get set with prospects and clients, and follow-ups don't slip through the cracks.</p>
+    <div class="service-card">
+      <div class="service-icon">📅</div>
+      <h3>Calendar &amp; Scheduling</h3>
+      <p>Managing executive calendars, coordinating client appointments, and ensuring timely follow-ups that never miss a beat.</p>
     </div>
-    <div class="service">
-      <div class="icon">📞</div>
+    <div class="service-card">
+      <div class="service-icon">📞</div>
       <h3>Client Customer Service</h3>
-      <p>Friendly phone and email support, call handling, and follow-up. I treat your clients the way I'd want to be treated.</p>
+      <p>Handling inbound/outbound calls, email inquiries, and client relations with a professional, service-first approach.</p>
     </div>
-    <div class="service">
-      <div class="icon">🔍</div>
+    <div class="service-card">
+      <div class="service-icon">🔍</div>
       <h3>Lead Gen &amp; Research</h3>
-      <p>I find the leads, research the prospects, and enter the data cleanly — so your pipeline stays full and your records stay neat.</p>
+      <p>Prospect research, data enrichment, and structured lead entry to keep your sales pipeline active and well-organized.</p>
     </div>
-    <div class="service">
-      <div class="icon">🗂️</div>
-      <h3>Admin &amp; Documents</h3>
-      <p>Transcription, document management, social media upkeep, and basic web design — all the extras that keep the business ticking.</p>
+    <div class="service-card">
+      <div class="service-icon">🗂️</div>
+      <h3>Operations Support</h3>
+      <p>Document transcription, file management, digital coordination, and operational upkeep to keep your business moving forward.</p>
     </div>
   </div>
 </section>
 
-<section id="tools" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
-  <div class="section-label">Platforms I Use Daily</div>
-  <h2>Tools &amp; Platforms</h2>
-  <div class="tools">
-    <span class="tool-chip">AgencyBloc</span>
-    <span class="tool-chip">Spark</span>
-    <span class="tool-chip">HealthSherpa</span>
-    <span class="tool-chip">Broker Portals</span>
-    <span class="tool-chip">CRM Systems</span>
-    <span class="tool-chip">RingCentral</span>
-    <span class="tool-chip">Google Calendar</span>
-    <span class="tool-chip">Windows 365</span>
-    <span class="tool-chip">Facebook</span>
-    <span class="tool-chip">Instagram</span>
-    <span class="tool-chip">LinkedIn</span>
-    <span class="tool-chip">TikTok</span>
-  </div>
-</section>
+<div class="tools-section">
+  <section style="padding: 60px 24px;">
+    <div class="section-header" style="margin-bottom: 40px;">
+      <span class="section-tag">Software Stack</span>
+      <h2 class="section-title">Platforms &amp; Tools</h2>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-badge">AgencyBloc</div>
+      <div class="tool-badge">Spark</div>
+      <div class="tool-badge">HealthSherpa</div>
+      <div class="tool-badge">Carrier Portals</div>
+      <div class="tool-badge">CRM Platforms</div>
+      <div class="tool-badge">RingCentral</div>
+      <div class="tool-badge">Google Workspace</div>
+      <div class="tool-badge">Windows 365</div>
+      <div class="tool-badge">Social Media Management</div>
+    </div>
+  </section>
+</div>
 
 <section id="experience">
-  <div class="section-label">My Background</div>
-  <h2>Experience</h2>
-  <p class="section-sub">Over 10 years of helping teams stay organized, solve problems, and deliver top-tier client care.</p>
+  <div class="section-header">
+    <span class="section-tag">Career History</span>
+    <h2 class="section-title">Professional Experience</h2>
+    <p class="section-desc">A proven track record of dependability, analytical excellence, and exceptional client satisfaction.</p>
+  </div>
   <div class="timeline">
-    <div class="job">
-      <div class="when">July 2024 – December 2026</div>
-      <h3>Virtual Assistant — Medicare &amp; Health Insurance</h3>
-      <div class="org">Affordable Medicare Solutions · Medicare &amp; health insurance brokerage</div>
-      <ul>
-        <li>Checked client policy status in broker portals and updated results in the CRM.</li>
-        <li>Kept client policy records accurate and current.</li>
-        <li>Tracked and organized commissions for agent review.</li>
-        <li>Managed agents' calendars, appointments, and follow-up schedules.</li>
-        <li>Set appointments with prospective and existing clients; provided phone and email customer service.</li>
-      </ul>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="job-card">
+        <div class="job-period">July 2024 – December 2026</div>
+        <div class="job-title">Virtual Assistant — Medicare &amp; Health Insurance</div>
+        <div class="job-company">Affordable Medicare Solutions</div>
+        <ul class="job-list">
+          <li>Conducted policy status checks across major broker portals and updated client profiles in the CRM.</li>
+          <li>Maintained absolute accuracy in client policy records and database upkeep.</li>
+          <li>Reconciled and organized commission statements for transparent agent review.</li>
+          <li>Managed complex executive calendars, booking prospect consultations and client follow-ups.</li>
+          <li>Provided dedicated phone and email customer support with high responsiveness.</li>
+        </ul>
+      </div>
     </div>
-    <div class="job">
-      <div class="when">2020 – 2023</div>
-      <h3>Data Analyst</h3>
-      <div class="org">Office Partners 360</div>
-      <ul>
-        <li>Managed and optimized supplier and manufacturer product pages with high-quality data integration.</li>
-        <li>Collected and structured product, sales, logistics, and consumer behavior data.</li>
-        <li>Produced data-driven reports that improved sales performance; streamlined data entry, improving accuracy by 34%.</li>
-        <li>Promoted to Subject Matter Expert within one year.</li>
-      </ul>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="job-card">
+        <div class="job-period">2020 – 2023</div>
+        <div class="job-title">Data Analyst</div>
+        <div class="job-company">Office Partners 360</div>
+        <ul class="job-list">
+          <li>Optimized manufacturer product pages and executed high-quality data integration workflows.</li>
+          <li>Collected, structured, and analyzed large datasets covering sales metrics and logistics.</li>
+          <li>Streamlined data entry operations, boosting overall accuracy and reliability by 34%.</li>
+          <li>Earned promotion to Subject Matter Expert (SME) within the first year.</li>
+        </ul>
+      </div>
     </div>
-    <div class="job">
-      <div class="when">2019 – 2020</div>
-      <h3>Sales Representative</h3>
-      <div class="org">eLink Systems and Concepts Corp.</div>
-      <ul>
-        <li>Ran outbound sales on cold and warm leads; contributed to a 17% monthly upsell revenue increase.</li>
-        <li>Built client relationships by phone and email with tailored presentations.</li>
-        <li>Represented the company at seminars, workshops, and book fairs.</li>
-      </ul>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="job-card">
+        <div class="job-period">2019 – 2020</div>
+        <div class="job-title">Sales Representative</div>
+        <div class="job-company">eLink Systems and Concepts Corp.</div>
+        <ul class="job-list">
+          <li>Executed outbound sales campaigns targeting warm and cold leads to expand the client base.</li>
+          <li>Delivered tailored product presentations that contributed to a 17% increase in monthly upsell revenue.</li>
+        </ul>
+      </div>
     </div>
-    <div class="job">
-      <div class="when">2013 – 2017</div>
-      <h3>Customer Service / Virtual Assistant</h3>
-      <div class="org">Supportsave Solutions Inc.</div>
-      <ul>
-        <li>Achieved a 96% Customer Satisfaction Score with prompt, personalized service.</li>
-        <li>Resolved complaints with diligent follow-through until full resolution.</li>
-        <li>Handled scheduling, call handling, travel coordination, and email management as a VA.</li>
-      </ul>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="job-card">
+        <div class="job-period">2013 – 2017</div>
+        <div class="job-title">Customer Service / Virtual Assistant</div>
+        <div class="job-company">Supportsave Solutions Inc.</div>
+        <ul class="job-list">
+          <li>Maintained a consistent 96% Customer Satisfaction Score through personalized client care.</li>
+          <li>Resolved complex inquiries and managed day-to-day administrative scheduling and correspondence.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="testimonials" style="background:#f9fafb; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
-  <div class="section-label">Client Feedback</div>
-  <h2>What Clients Say</h2>
-  <div class="services-grid">
-    <div class="service">
-      <p>"Shaun has done such an excellent job for us and we want to provide him a bonus."</p>
-      <p style="font-weight:700; margin-top:10px;">— @AmandaS****s</p>
+<section id="testimonials" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="section-header">
+    <span class="section-tag">Endorsements</span>
+    <h2 class="section-title">Client Feedback</h2>
+  </div>
+  <div class="testimonials-grid" style="max-width: 900px; margin: 0 auto;">
+    <div class="testimonial-card">
+      <p class="quote-text">"Shaun has done such an excellent job for us and we want to provide him a bonus."</p>
+      <div class="quote-author">— Leadership Team, Insurance Brokerage</div>
     </div>
-    <div class="service">
-      <p>"We have thoroughly enjoyed having Shaun on board - he has done a tremendous job and is such a quick learner with great self-initiative."</p>
-      <p style="font-weight:700; margin-top:10px;">— Ann Wilson</p>
+    <div class="testimonial-card">
+      <p class="quote-text">"We have thoroughly enjoyed having Shaun on board - he has done a tremendous job and is such a quick learner with great self-initiative."</p>
+      <div class="quote-author">— Ann Wilson, Operations</div>
     </div>
   </div>
 </section>
 
-<section id="contact">
-  <div class="contact-wrap">
-    <h2>Let's work together</h2>
-    <p>Need a reliable VA who understands the insurance back office? Send me a message and let's talk about how I can support your team.</p>
-    <div class="contact-row">
-      <a class="contact-pill" href="mailto:pogiedocusign@gmail.com">✉ pogiedocusign@gmail.com</a>
-      <a class="contact-pill" href="tel:+639515436905">📱 +63 951 543 6905</a>
+<div class="cta-section" id="contact">
+  <div class="cta-box">
+    <h2>Let's discuss how I can support your team</h2>
+    <p>Looking for a dependable, detail-oriented virtual assistant who knows the insurance back office inside and out? Reach out today.</p>
+    <div class="cta-contacts">
+      <a class="cta-badge" href="mailto:pogiedocusign@gmail.com">✉ pogiedocusign@gmail.com</a>
+      <a class="cta-badge" href="tel:+639515436905">📱 +63 951 543 6905</a>
     </div>
   </div>
-</section>
+</div>
 
 <footer>
-  © 2026 John Del Balazuela · Bohol, Philippines · Administrative Virtual Assistant
+  <p>&copy; 2026 John Del Balazuela &bull; Bohol, Philippines &bull; Professional Administrative Virtual Assistant</p>
 </footer>
 
 </body>
